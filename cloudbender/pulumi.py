@@ -270,21 +270,9 @@ def pulumi_ws(func):
                 # (e.g. secret decryption failures during stack selection) are
                 # NOT captured by on_output. CommandError embeds the stderr in
                 # its string form, not as a .stderr attribute.
-                msg = str(e).strip()
-                stderr_line = ""
-                for line in reversed(msg.splitlines()):
-                    line = line.strip()
-                    if line.startswith("stderr:"):
-                        stderr_line = line[len("stderr:"):].strip()
-                        break
-                if stderr_line:
-                    logger.error(
-                        "Pulumi {} failed for {}: {}".format(
-                            func.__name__, self.stackname, stderr_line))
-                else:
-                    logger.error(
-                        "Pulumi {} failed for {}".format(
-                            func.__name__, self.stackname))
+                logger.error(
+                    "Pulumi {} failed for {}: {}".format(
+                        func.__name__, self.stackname, str(e).strip()))
                 raise click.Abort() from None
             raise
 
