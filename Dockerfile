@@ -1,4 +1,4 @@
-FROM alpine:3.24.3
+FROM alpine:3.25.0
 
 # renovate: datasource=custom.alpine-overlay depName=pulumi versioning=loose
 ARG PULUMI=3.259.0-r0
