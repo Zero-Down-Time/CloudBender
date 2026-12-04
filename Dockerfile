@@ -1,5 +1,6 @@
 FROM alpine:3.24.3
 
+# renovate: datasource=custom.alpine-overlay depName=pulumi versioning=loose
 ARG PULUMI=3.259.0-r0
 ARG USER=cloudbender
 
