@@ -1,4 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["local>ZeroDownTime/renovate-config"]
+  "extends": ["local>ZeroDownTime/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Group all pulumi SDK updates into one PR",
+      "matchDatasources": ["pypi"],
+      "matchPackageNames": ["pulumi", "pulumi-*", "pulumi_*"],
+      "groupName": "pulumi"
+    }
+  ]
 }
