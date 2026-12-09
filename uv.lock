@@ -209,12 +209,12 @@ requires-dist = [
     { name = "jinja2", specifier = ">=3,==3.1.6" },
     { name = "mock", specifier = "==5.2.0" },
     { name = "pexpect", specifier = "==4.9.0" },
-    { name = "pulumi", specifier = "==3.271.0" },
-    { name = "pulumi-aws", specifier = ">=7,==7.51.1,<8" },
-    { name = "pulumi-aws-native", specifier = "==1.83.0" },
-    { name = "pulumi-command", specifier = "==1.2.1" },
-    { name = "pulumi-policy", specifier = "==1.21.0" },
-    { name = "pulumi-random", specifier = "==4.21.4" },
+    { name = "pulumi", specifier = "==3.280.0" },
+    { name = "pulumi-aws", specifier = ">=7,==7.56.0,<8" },
+    { name = "pulumi-aws-native", specifier = "==1.89.0" },
+    { name = "pulumi-command", specifier = "==1.3.0" },
+    { name = "pulumi-policy", specifier = "==1.22.0" },
+    { name = "pulumi-random", specifier = "==4.21.6" },
     { name = "pulumi-tls", specifier = "==5.6.3" },
     { name = "pydantic", specifier = "==2.14.1" },
     { name = "pytest", marker = "extra == 'dev'", specifier = "==9.1.1" },
@@ -762,15 +762,6 @@ wheels = [
 ]
 
 [[package]]
-name = "parver"
-version = "1.0.1.post0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/9a/63/fe1b2d9f19ce47e4a0da6d33ea19a20d7bd1632da432d8e32b20724c741a/parver-1.0.1.post0.tar.gz", hash = "sha256:1bfb9c3f13d5daccaa10eb605679b5dbd4bf2e15b4f5fa1bdf178c5c3f065a2c", size = 105980, upload-time = "2026-07-30T12:32:19.754Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/8b/ad/92776e7199caee67944945fb2c3988443060d318782d8c25d9bb9f8d235d/parver-1.0.1.post0-py3-none-any.whl", hash = "sha256:81f5cbe349da9939749ece40b70ef97b94a346f750750ed49f3ebbf1a40f1195", size = 20853, upload-time = "2026-07-30T12:32:18.289Z" },
-]
-
-[[package]]
 name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
@@ -816,7 +807,7 @@ wheels = [
 
 [[package]]
 name = "pulumi"
-version = "3.271.0"
+version = "3.280.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "debugpy" },
@@ -833,54 +824,54 @@ dependencies = [
     { name = "typing-extensions" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/16/1d/bedd7038abd746c698a9a4281b3b44ff744126d32f026368161dabab2a55/pulumi-3.271.0-py3-none-any.whl", hash = "sha256:a162f66d1dbe06db0af368cf738b899546adf060f2fdeca30347bacb3a66e695", size = 441433, upload-time = "2026-10-21T17:21:09.941Z" },
+    { url = "https://files.pythonhosted.org/packages/fa/42/be2cc50f0bd57bd5150e1fb0e8209c92d357fce2d0c0176ce4277c44405a/pulumi-3.280.0-py3-none-any.whl", hash = "sha256:8f4378da630b04b6635cd1bd40086e63188b06c4a2a69cfcf61074e822526971", size = 470955, upload-time = "2026-12-09T13:39:39.737Z" },
 ]
 
 [[package]]
 name = "pulumi-aws"
-version = "7.51.1"
+version = "7.56.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "packaging" },
     { name = "pulumi" },
     { name = "semver" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/60/ea/27067e32f5d301e32236560e74fece12130087d3567a10903c10b805c528/pulumi_aws-7.51.1.tar.gz", hash = "sha256:e858b9a329441322ef54cde220d576dde150b7bb7dd1c9f1592dbeddb0926a94", size = 9792367, upload-time = "2026-10-16T12:32:24.798Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6f/76/98f3f125fd11d2e3c4e4f15659744d5192d7d7343ecd179310a54ff46a98/pulumi_aws-7.56.0.tar.gz", hash = "sha256:75e6d839488d106e73929d826db291b43a7ec835716dde3d30f1ff56970aef2a", size = 10276563, upload-time = "2026-12-07T18:40:09.37Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7e/78/cb68421d21468c6a8038dc72535f41ef201e35cdb11a0f5d380698f5ecb8/pulumi_aws-7.51.1-py3-none-any.whl", hash = "sha256:bffc7fb6ce352e9019302498571799a771f7a84234b19ff8b1710a6250b31024", size = 13024192, upload-time = "2026-10-16T12:32:22.453Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/53/31cbc1f599011613d3dd7169e9161b0df2b97b16c6a47de08e43c76e849a/pulumi_aws-7.56.0-py3-none-any.whl", hash = "sha256:7b4cc32dca1645d02296d6785e532278210b7cdd34442936a5789faafa6a4103", size = 13531295, upload-time = "2026-12-07T18:40:05.98Z" },
 ]
 
 [[package]]
 name = "pulumi-aws-native"
-version = "1.83.0"
+version = "1.89.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "parver" },
+    { name = "packaging" },
     { name = "pulumi" },
     { name = "semver" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ce/2e/6f256b78b2076679aa4cf73dfd20bb8deb376ffbed3a94f3044dbb92f526/pulumi_aws_native-1.83.0.tar.gz", hash = "sha256:28d57f7990671b83a6c7a7277f56337b23033b3e12e4354409080b8754683fa4", size = 10245041, upload-time = "2026-10-20T19:27:51.726Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/be/c1/ad779d5eb5953494306dc5a2ad9d3fd421089490600d8259271b59ab21bf/pulumi_aws_native-1.89.0.tar.gz", hash = "sha256:cb48d0693b0936e26a3357a8b7da76682f5cc844b0a1e8022f7f505f524fe6d2", size = 11040717, upload-time = "2026-12-07T12:27:19.786Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a2/b0/9d93d8f14c857d2d32efbdb794080b328147238476cf04cc5d716be6d5fc/pulumi_aws_native-1.83.0-py3-none-any.whl", hash = "sha256:a5ebd7e04fd3ebd5671107ccb214eeb8e7ed1b6a18f08af20b8fae835c275562", size = 14629506, upload-time = "2026-10-20T19:27:47.691Z" },
+    { url = "https://files.pythonhosted.org/packages/01/49/863e045749fd94cbd14c300d358db6933f87e937ddc158a52fdf3276895b/pulumi_aws_native-1.89.0-py3-none-any.whl", hash = "sha256:7e613ea9714a8378d83977cfbf4095f7a7ba197153c4c72e4d98ceb889221aaf", size = 15781739, upload-time = "2026-12-07T12:27:16.62Z" },
 ]
 
 [[package]]
 name = "pulumi-command"
-version = "1.2.1"
+version = "1.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "parver" },
+    { name = "packaging" },
     { name = "pulumi" },
     { name = "semver" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/cf/56/b7f66c9d2e4536b24a5bbe4e743093c7cdd689343d86f020419f4897a88d/pulumi_command-1.2.1.tar.gz", hash = "sha256:cbc9281a6571701ac5db598dac0246a058875b62f28c40c7cc0fcdc36898918d", size = 33022, upload-time = "2026-03-04T00:23:25.84Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/eb/6d/68fc0968d107c1744a33078432cf402a153f2c3fd7b6d87fd14bdff58c14/pulumi_command-1.3.0.tar.gz", hash = "sha256:53c639da07c55e82ea033e1cd4ed0f8ba93cc88f690cccabb7a4407e8755d7e9", size = 32862, upload-time = "2026-10-29T12:20:41.216Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fa/ce/1e5f30f868ba0827ca3311b0b171b12606e30c05e864714764d8d943fef1/pulumi_command-1.2.1-py3-none-any.whl", hash = "sha256:c7e465338e4363f114ddff99ee249260c7770ef4451b970ab51f7e8a37c9b030", size = 36861, upload-time = "2026-03-04T00:23:24.571Z" },
+    { url = "https://files.pythonhosted.org/packages/01/2c/25be56f15358b72e86f5415d3a63a5d53956b41382078c196fca2264764f/pulumi_command-1.3.0-py3-none-any.whl", hash = "sha256:7cd2d4c26bcdbde6ba324321aa7b07081cbf2a01fb80e5dab0e986ee3089c21e", size = 36663, upload-time = "2026-10-29T12:20:40.139Z" },
 ]
 
 [[package]]
 name = "pulumi-policy"
-version = "1.21.0"
+version = "1.22.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "grpcio" },
@@ -889,21 +880,21 @@ dependencies = [
     { name = "setuptools" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/43/e6/afc262c4cb76262c188ab8c0f017925593c681b8af09baee784f5c7f61fa/pulumi_policy-1.21.0-py2.py3-none-any.whl", hash = "sha256:4bdebe88c747a23c1894d696e7e46e8a371920d7d17c333a33a316974dab0d35", size = 20698, upload-time = "2026-05-20T11:13:29.179Z" },
+    { url = "https://files.pythonhosted.org/packages/2c/66/8b0b57dd2509eebb668698c89670282c605990d85ef2006fb48856a43b4c/pulumi_policy-1.22.0-py2.py3-none-any.whl", hash = "sha256:0328d94e856c6e2b145de4663f52cfd5b196da389c5bb240f396723461731593", size = 20960, upload-time = "2026-12-09T16:49:05.358Z" },
 ]
 
 [[package]]
 name = "pulumi-random"
-version = "4.21.4"
+version = "4.21.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "packaging" },
     { name = "pulumi" },
     { name = "semver" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/af/b5/c97973fe86e95da07fbd601adc41508da870af7f33a639db69b945c40eb0/pulumi_random-4.21.4.tar.gz", hash = "sha256:77c9a4e3170cc623e6dc0f1838eb99f2afa6ff34a0af85ee8f0f1bd3e71ba3d7", size = 22826, upload-time = "2026-10-16T11:31:18.434Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a0/9d/614f26ff80608d2e9ffdf4aa36d0bf95fea013d9555e1b94b091bedb1b18/pulumi_random-4.21.6.tar.gz", hash = "sha256:0f3e32a9882c42cc44b8669b8df4bdc66d8d0178ba172d0344922ed3b3791d72", size = 22797, upload-time = "2026-11-02T13:25:49.77Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b8/a1/cca989317c4c1826a10ae9e7d55301d34e0bc67dc8d7e41b0fe72f62ee41/pulumi_random-4.21.4-py3-none-any.whl", hash = "sha256:bd1bc42c489a49ec0ac09910f86f030858d7e88f31d0ff81ae4425a6c65cef4e", size = 36100, upload-time = "2026-10-16T11:31:17.039Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/3e/67e5df1501864cc18090563c1f23ee1ee9d22357d0e4c7b9caabb430329e/pulumi_random-4.21.6-py3-none-any.whl", hash = "sha256:8f79e5dea85030fee287eec8d78ddfded33194c59b2c2a2d8771990980653a5d", size = 36098, upload-time = "2026-11-02T13:25:48.481Z" },
 ]
 
 [[package]]
