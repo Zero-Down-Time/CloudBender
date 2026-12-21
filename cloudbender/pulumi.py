@@ -31,7 +31,7 @@ def make_encryptionsalt(passphrase: str) -> str:
     # 64-bit passphrase salt
     salt = os.urandom(8)
     key = PBKDF2HMAC(SHA256(), 32, salt, 1_000_000).derive(passphrase.encode())
-    nonce = os.urandom(12)                                 # 96-bit GCM nonce
+    nonce = os.urandom(12)  # 96-bit GCM nonce
     # ciphertext || 16-byte tag
     ct = AESGCM(key).encrypt(nonce, b"pulumi", None)
     b = base64.b64encode
@@ -97,8 +97,7 @@ def pulumi_ws(func):
             for _path in pulumi_paths:
                 candidate = os.path.join(_path, "{}.py".format(self.template))
                 if os.path.exists(candidate):
-                    spec = importlib.util.spec_from_file_location(
-                        "_stack", candidate)
+                    spec = importlib.util.spec_from_file_location("_stack", candidate)
                     _stack = importlib.util.module_from_spec(spec)
                     spec.loader.exec_module(_stack)
                     _found = True
@@ -107,8 +106,9 @@ def pulumi_ws(func):
             if not _found:
                 raise FileNotFoundError(
                     "Cannot find Pulumi implementation for {} in configured libraries (loaded: {})".format(
-                        self.stackname,
-                        ", ".join(self.loaded_libraries) or "none"))
+                        self.stackname, ", ".join(self.loaded_libraries) or "none"
+                    )
+                )
 
             # Store internal pulumi code reference
             self._pulumi_code = _stack
@@ -133,19 +133,15 @@ def pulumi_ws(func):
             # Do NOT set them via 'aws:secretKey' as they end up in the
             # self.json in plain text !!!
             account_id = self.connection_manager.call(
-                "sts",
-                "get_caller_identity",
-                profile=self.profile,
-                region=self.region)["Account"]
+                "sts", "get_caller_identity", profile=self.profile, region=self.region
+            )["Account"]
             self.connection_manager.exportProfileEnv()
 
             # Secrets provider
             try:
                 secrets_provider = self.pulumi["secretsProvider"]
             except KeyError:
-                raise ValueError(
-                    "Missing `pulumi.secretsProvider` setting!"
-                )
+                raise ValueError("Missing `pulumi.secretsProvider` setting!")
 
             # check for salt and create new on if missing to be added to config
             if secrets_provider == "passphrase":
@@ -155,9 +151,11 @@ def pulumi_ws(func):
                     )
                 if "encryptionsalt" not in self.pulumi:
                     self.pulumi["encryptionsalt"] = make_encryptionsalt(
-                        os.environ["PULUMI_CONFIG_PASSPHRASE"])
+                        os.environ["PULUMI_CONFIG_PASSPHRASE"]
+                    )
                     print(
-                        f"Add `pulumi.encryptionsalt: {self.pulumi["encryptionsalt"]}`")
+                        f"Add `pulumi.encryptionsalt: {self.pulumi['encryptionsalt']}`"
+                    )
                     raise ValueError(
                         "Missing `pulumi.encryptionsalt` for passphrase provider!"
                     )
@@ -165,10 +163,14 @@ def pulumi_ws(func):
             # ensure wrapped data key is available, currently only support awskms
             else:
                 if "encryptedkey" not in self.pulumi:
-                    key = secrets_provider[len(
-                        "awskms://"):].split("?", 1)[0].lstrip("/")
-                    region = urllib.parse.parse_qs(urllib.parse.urlsplit(
-                        secrets_provider).query).get("region", [None])[0]
+                    key = (
+                        secrets_provider[len("awskms://") :]
+                        .split("?", 1)[0]
+                        .lstrip("/")
+                    )
+                    region = urllib.parse.parse_qs(
+                        urllib.parse.urlsplit(secrets_provider).query
+                    ).get("region", [None])[0]
                     if region is None and key.startswith("arn:aws:kms:"):
                         region = key.split(":")[3]
 
@@ -179,15 +181,13 @@ def pulumi_ws(func):
                         "encrypt",
                         {"KeyId": key, "Plaintext": data_key},
                         profile=self.profile,
-                        region=region
+                        region=region,
                     )
                     self.pulumi["encryptedkey"] = base64.b64encode(
-                        resp["CiphertextBlob"]).decode()
-                    print(
-                        f"Add `pulumi.encryptedkey: {self.pulumi["encryptedkey"]}`")
-                    raise ValueError(
-                        "Missing `pulumi.encryptedkey`!"
-                    )
+                        resp["CiphertextBlob"]
+                    ).decode()
+                    print(f"Add `pulumi.encryptedkey: {self.pulumi['encryptedkey']}`")
+                    raise ValueError("Missing `pulumi.encryptedkey`!")
 
             # Set tag for stack file name and version
             _tags = {}
@@ -243,15 +243,20 @@ def pulumi_ws(func):
             )
 
             project_settings = pulumi.automation.ProjectSettings(
-                name=project_name, runtime="python", backend=pulumi.automation.ProjectBackend(url=pulumi_backend)
+                name=project_name,
+                runtime="python",
+                backend=pulumi.automation.ProjectBackend(url=pulumi_backend),
             )
 
             existing = os.environ.get("PYTHONPATH", "")
 
             self.pulumi_ws_opts = pulumi.automation.LocalWorkspaceOptions(
-                env_vars={"PULUMI_PYTHON_CMD": f"{os.environ['HOME']}/.venv/bin/python",
-                          "PYTHONPATH": os.pathsep.join(search_paths + ([existing] if existing else [])),
-                          },
+                env_vars={
+                    "PULUMI_PYTHON_CMD": f"{os.environ['HOME']}/.venv/bin/python",
+                    "PYTHONPATH": os.pathsep.join(
+                        search_paths + ([existing] if existing else [])
+                    ),
+                },
                 work_dir=self.work_dir,
                 project_settings=project_settings,
                 stack_settings={self.pulumi_stackname: stack_settings},
@@ -272,7 +277,9 @@ def pulumi_ws(func):
                 # its string form, not as a .stderr attribute.
                 logger.error(
                     "Pulumi {} failed for {}: {}".format(
-                        func.__name__, self.stackname, str(e).strip()))
+                        func.__name__, self.stackname, str(e).strip()
+                    )
+                )
                 raise click.Abort() from None
             raise
 

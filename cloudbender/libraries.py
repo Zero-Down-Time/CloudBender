@@ -42,7 +42,7 @@ def _local_path(url, root=None):
     falling back to the current working directory when root is unset.
     """
     # strip 'local://' by hand; urlparse folds relative paths into netloc
-    path = pathlib.Path(url[len("local://"):]).expanduser()
+    path = pathlib.Path(url[len("local://") :]).expanduser()
 
     if not path.is_absolute():
         path = pathlib.Path(root if root else pathlib.Path.cwd()) / path

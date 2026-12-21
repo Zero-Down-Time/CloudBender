@@ -40,8 +40,13 @@ def test_fetch_s3_unpacks_and_interpolates_version(tmp_path):
     conn = FakeConn(archive)
 
     lib_root = fetch_library(
-        conn, "myprofile", "eu-central-1",
-        "s3://my-bucket/libs/vpc-lib", "1.2.3", str(tmp_path))
+        conn,
+        "myprofile",
+        "eu-central-1",
+        "s3://my-bucket/libs/vpc-lib",
+        "1.2.3",
+        str(tmp_path),
+    )
 
     service, command, kwargs, profile, region = conn.calls[0]
     assert service == "s3" and command == "get_object"
@@ -54,15 +59,13 @@ def test_fetch_s3_unpacks_and_interpolates_version(tmp_path):
 
 def test_fetch_latest_version_literal(tmp_path):
     conn = FakeConn(_make_targz({"pulumi/net.py": "x = 1\n"}))
-    fetch_library(conn, None, "global", "s3://b/libs/net",
-                  "latest", str(tmp_path))
+    fetch_library(conn, None, "global", "s3://b/libs/net", "latest", str(tmp_path))
     assert conn.calls[0][2]["Key"] == "libs/net-latest.tar.gz"
 
 
 def test_fetch_unsupported_scheme(tmp_path):
     with pytest.raises(NotImplementedError):
-        fetch_library(None, None, None, "oci://registry/lib",
-                      "latest", str(tmp_path))
+        fetch_library(None, None, None, "oci://registry/lib", "latest", str(tmp_path))
 
 
 def test_fetch_allows_absolute_symlinks(tmp_path):
@@ -81,7 +84,8 @@ def test_fetch_allows_absolute_symlinks(tmp_path):
     conn = FakeConn(buf.getvalue())
 
     lib_root = fetch_library(
-        conn, None, "global", "s3://b/libs/cfn-lib", "latest", str(tmp_path))
+        conn, None, "global", "s3://b/libs/cfn-lib", "latest", str(tmp_path)
+    )
 
     assert (lib_root / "cloudformation" / "vpc.yaml.jinja").is_file()
     assert (lib_root / "artifacts" / "abs.sh").is_symlink()
@@ -96,7 +100,8 @@ def test_fetch_local_uses_path_directly(tmp_path):
     dest.mkdir()
 
     lib_root = fetch_library(
-        None, None, None, "local://{}".format(lib), "latest", str(dest))
+        None, None, None, "local://{}".format(lib), "latest", str(dest)
+    )
 
     # returned as-is, nothing copied into the work dir
     assert lib_root == lib.resolve()
@@ -108,8 +113,8 @@ def test_fetch_local_relative_to_root(tmp_path):
     (tmp_path / "libs" / "net" / "pulumi").mkdir(parents=True)
 
     lib_root = fetch_library(
-        None, None, None, "local://libs/net", "latest", "/tmp",
-        root=str(tmp_path))
+        None, None, None, "local://libs/net", "latest", "/tmp", root=str(tmp_path)
+    )
 
     assert lib_root == (tmp_path / "libs" / "net").resolve()
 
@@ -118,21 +123,25 @@ def test_fetch_local_relative_falls_back_to_cwd(tmp_path, monkeypatch):
     (tmp_path / "libs" / "net" / "pulumi").mkdir(parents=True)
     monkeypatch.chdir(tmp_path)
 
-    lib_root = fetch_library(
-        None, None, None, "local://libs/net", "latest", "/tmp")
+    lib_root = fetch_library(None, None, None, "local://libs/net", "latest", "/tmp")
 
     assert lib_root == (tmp_path / "libs" / "net").resolve()
 
 
 def test_fetch_local_missing(tmp_path):
     with pytest.raises(FileNotFoundError):
-        fetch_library(None, None, None, "local://{}/nope".format(tmp_path),
-                      "latest", str(tmp_path))
+        fetch_library(
+            None,
+            None,
+            None,
+            "local://{}/nope".format(tmp_path),
+            "latest",
+            str(tmp_path),
+        )
 
 
 def test_fetch_rejects_path_traversal(tmp_path):
     conn = FakeConn(_make_targz({"../evil.py": "pwned\n"}))
     with pytest.raises(ValueError):
-        fetch_library(conn, None, "global", "s3://b/libs/bad",
-                      "1.0", str(tmp_path))
+        fetch_library(conn, None, "global", "s3://b/libs/bad", "1.0", str(tmp_path))
     assert not (tmp_path.parent / "evil.py").exists()

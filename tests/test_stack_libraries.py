@@ -56,10 +56,13 @@ def test_fetch_libraries_collects_buckets(tmp_path):
     lib1 = _make_lib(tmp_path, "lib1", ["pulumi", "cloudformation"])
     lib2 = _make_lib(tmp_path, "lib2", ["artifacts", "policies"])
 
-    stack = _make_stack(tmp_path, [
-        {"url": "local://{}".format(lib1)},
-        {"url": "local://{}".format(lib2)},
-    ])
+    stack = _make_stack(
+        tmp_path,
+        [
+            {"url": "local://{}".format(lib1)},
+            {"url": "local://{}".format(lib2)},
+        ],
+    )
 
     paths = stack._fetch_libraries()
 
@@ -76,32 +79,43 @@ def test_fetch_libraries_preserves_config_order(tmp_path):
     lib1 = _make_lib(tmp_path, "lib1", ["cloudformation"])
     lib2 = _make_lib(tmp_path, "lib2", ["cloudformation"])
 
-    stack = _make_stack(tmp_path, [
-        {"url": "local://{}".format(lib2)},
-        {"url": "local://{}".format(lib1)},
-    ])
+    stack = _make_stack(
+        tmp_path,
+        [
+            {"url": "local://{}".format(lib2)},
+            {"url": "local://{}".format(lib1)},
+        ],
+    )
 
     paths = stack._fetch_libraries()
     assert paths["cloudformation"] == [
-        str(lib2 / "cloudformation"), str(lib1 / "cloudformation")]
+        str(lib2 / "cloudformation"),
+        str(lib1 / "cloudformation"),
+    ]
 
 
 def test_fetch_libraries_optional_skipped(tmp_path):
     lib1 = _make_lib(tmp_path, "lib1", ["cloudformation"])
 
-    stack = _make_stack(tmp_path, [
-        {"url": "local://{}/missing".format(tmp_path), "optional": True},
-        {"url": "local://{}".format(lib1)},
-    ])
+    stack = _make_stack(
+        tmp_path,
+        [
+            {"url": "local://{}/missing".format(tmp_path), "optional": True},
+            {"url": "local://{}".format(lib1)},
+        ],
+    )
 
     paths = stack._fetch_libraries()
     assert paths["cloudformation"] == [str(lib1 / "cloudformation")]
 
 
 def test_fetch_libraries_required_missing_raises(tmp_path):
-    stack = _make_stack(tmp_path, [
-        {"url": "local://{}/missing".format(tmp_path)},
-    ])
+    stack = _make_stack(
+        tmp_path,
+        [
+            {"url": "local://{}/missing".format(tmp_path)},
+        ],
+    )
 
     with pytest.raises(FileNotFoundError):
         stack._fetch_libraries()
@@ -110,10 +124,13 @@ def test_fetch_libraries_required_missing_raises(tmp_path):
 def test_fetch_libraries_records_loaded(tmp_path):
     lib1 = _make_lib(tmp_path, "lib1", ["cloudformation"])
 
-    stack = _make_stack(tmp_path, [
-        {"url": "local://{}/missing".format(tmp_path), "optional": True},
-        {"url": "local://{}".format(lib1)},
-    ])
+    stack = _make_stack(
+        tmp_path,
+        [
+            {"url": "local://{}/missing".format(tmp_path), "optional": True},
+            {"url": "local://{}".format(lib1)},
+        ],
+    )
 
     stack._fetch_libraries()
     # only the successfully loaded library is recorded, skipped optional isn't;
@@ -123,8 +140,7 @@ def test_fetch_libraries_records_loaded(tmp_path):
 
 def test_fetch_libraries_records_explicit_version_for_remote(tmp_path):
     conn = _FakeConn(_targz_file("cloudformation/vpc.yaml.jinja", "x"))
-    stack = _make_stack(
-        tmp_path, [{"url": "s3://b/libs/vpc-lib", "version": "1.2.3"}])
+    stack = _make_stack(tmp_path, [{"url": "s3://b/libs/vpc-lib", "version": "1.2.3"}])
     stack.connection_manager = conn
 
     stack._fetch_libraries()
@@ -143,9 +159,12 @@ def test_fetch_libraries_records_default_latest_for_remote(tmp_path):
 def test_render_missing_template_lists_loaded_libraries(tmp_path):
     lib1 = _make_lib(tmp_path, "lib1", ["cloudformation"])
 
-    stack = _make_stack(tmp_path, [
-        {"url": "local://{}".format(lib1)},
-    ])
+    stack = _make_stack(
+        tmp_path,
+        [
+            {"url": "local://{}".format(lib1)},
+        ],
+    )
     stack.mode = "CloudBender"
 
     with pytest.raises(FileNotFoundError) as excinfo:
@@ -155,5 +174,4 @@ def test_render_missing_template_lists_loaded_libraries(tmp_path):
     assert "local://{}".format(lib1) in msg
     assert stack.stackname in msg
     # work_dir is cleaned up even on the failure path
-    assert not stack.work_dir or not __import__(
-        "os").path.exists(stack.work_dir)
+    assert not stack.work_dir or not __import__("os").path.exists(stack.work_dir)
