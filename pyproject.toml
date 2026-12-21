@@ -43,9 +43,7 @@ classifiers = [
 
 [project.optional-dependencies]
 dev = [
-  'flake8==7.4.1',
   'pytest==9.1.1',
-  'autopep8==2.3.2',
 ]
 
 [project.urls]
@@ -71,3 +69,10 @@ name = "testpypi"
 url = "https://test.pypi.org/legacy/"
 publish-url = "https://test.pypi.org/legacy/"
 explicit = true
+
+[tool.ruff]
+extend-exclude = ["report"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F"]
+ignore = ["E501"]
