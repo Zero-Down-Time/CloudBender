@@ -6,7 +6,7 @@ runPipeline([
     scanFail:    false,
     notify:      [tag: 'ci'],
     stages: [
-        'prepare', 'updateLock', 'setVersion', 'lint', 'build', 'test',
+        'updateLock', 'audit', 'prepare', 'setVersion', 'lint', 'build', 'test',
         'buildContainer', 'scanContainer', 'pushContainer', 'cleanContainer',
     ],
 ])
